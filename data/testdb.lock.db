@@ -1,6 +1,6 @@
 #FileLock
-#Tue Dec 30 01:14:38 CET 2025
+#Tue Dec 30 01:59:54 CET 2025
 hostName=gandalfthewhite.fritz.box
-id=19b6c9b55e8cfb070a21c66545b2e6f356f57c88419
+id=19b6cc4c78771c97c3e3f33b8906541a97961b4dd93
 method=file
-server=192.168.178.95\:55485
+server=192.168.178.95\:57172
