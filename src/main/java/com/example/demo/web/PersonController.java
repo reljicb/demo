@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,9 +33,12 @@ public class PersonController {
     }
 
     @PostMapping
+    @Transactional
     public ResponseEntity<String> create(@RequestParam(required = false) String name,
                                          @RequestBody(required = false) Map<String, String> body) {
-        log.info("Controller: Start request on /api/persons for name={} and body={}", name, body);
+        final var txId = TransactionSynchronizationManager.getCurrentTransactionName();
+        
+        log.info("Controller [{}]: Start request on /api/persons for name={} and body={}", txId, name, body);
 
         String actualName = name;
         if ((actualName == null || actualName.isBlank()) && body != null) {
@@ -45,7 +50,10 @@ public class PersonController {
         
         publisherService.publishPersonRequest(actualName);
 
-        log.info("Controller: End for name={}", actualName);
+        log.info("Controller [{}]: Published PersonRequestEvent for name={}", txId, actualName);
+        if(true) throw new RuntimeException("Test exception from PersonController.create");
+
+        log.info("Controller [{}]: End for name={}", txId, actualName);
         return ResponseEntity.accepted().body("Person creation published for name=" + actualName);
     }
 
